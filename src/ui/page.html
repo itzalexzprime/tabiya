@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabiya: play chess</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <h1>Tabiya</h1>
+  <p>A chess engine that knows its openings, and a few dirty tricks.</p>
+</header>
+<main>
+  <section class="arena" aria-label="Board">
+    <div class="gauge" id="gauge" role="img" aria-label="Evaluation: even"><i></i></div>
+    <div class="board-wrap">
+      <div id="board" role="group" aria-label="Chess board"></div>
+      <div class="promotion" id="promotion" role="dialog" aria-label="Choose a promotion piece" hidden></div>
+    </div>
+  </section>
+  <aside class="panel">
+    <h2 class="opening" id="opening">Starting position</h2>
+    <p class="status" id="status" role="status"></p>
+    <p class="readout" id="readout"></p>
+    <div class="study" id="study" hidden>
+      <p id="study-text"></p>
+      <div class="row">
+        <button class="action" id="study-back">Back</button>
+        <button class="action primary" id="study-next">Next move</button>
+        <button class="action" id="study-play">Play from here</button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="game" aria-selected="true">Moves</button>
+      <button role="tab" data-tab="traps" aria-selected="false">Traps</button>
+      <button role="tab" data-tab="openings" aria-selected="false">Openings</button>
+    </div>
+    <div class="sheet" id="tab-game"></div>
+    <div class="sheet lines" id="tab-traps" hidden></div>
+    <div class="sheet lines" id="tab-openings" hidden></div>
+    <div class="row">
+      <label>You play
+        <select id="side"><option value="w">White</option><option value="b">Black</option><option value="both">Both sides</option></select>
+      </label>
+      <label>Engine strength
+        <select id="level">
+          <option value="casual">Casual</option><option value="club">Club</option>
+          <option value="strong" selected>Strong (up to 2 s)</option><option value="max">Maximum (up to 8 s)</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <button class="action primary" id="new">New game</button>
+      <button class="action" id="undo">Undo</button>
+      <button class="action" id="hint">Hint</button>
+      <button class="action" id="flip">Flip board</button>
+    </div>
+  </aside>
+</main>
+<script id="engine">/*ENGINE*/</script>
+<script type="text/plain" id="worker">/*WORKER*/</script>
+<script>/*UI*/</script>
+</body>
+</html>
